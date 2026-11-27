@@ -4,6 +4,24 @@
 
 <h2>Data Mahasiswa</h2>
 
+<?php if (session()->getFlashdata('success')): ?>
+    <p>
+        <?= esc(session()->getFlashdata('success')) ?>
+    </p>
+<?php endif; ?>
+
+<?php if (session()->getFlashdata('error')): ?>
+    <p>
+        <?= esc(session()->getFlashdata('error')) ?>
+    </p>
+<?php endif; ?>
+
+<p>
+    <a href="<?= site_url('mahasiswa/create') ?>">
+        + Tambah Mahasiswa
+    </a>
+</p>
+
 <table>
     <thead>
         <tr>
@@ -11,6 +29,7 @@
             <th>NIM</th>
             <th>Nama</th>
             <th>Program Studi</th>
+            <th>Aksi</th>
         </tr>
     </thead>
 
@@ -19,7 +38,7 @@
         <?php if (empty($mahasiswa)): ?>
 
             <tr>
-                <td colspan="4">Data mahasiswa belum tersedia.</td>
+                <td colspan="5">Data mahasiswa belum tersedia.</td>
             </tr>
 
         <?php else: ?>
@@ -28,12 +47,28 @@
 
                 <tr>
                     <td><?= $i + 1 ?></td>
-
                     <td><?= esc($mhs['nim']) ?></td>
-
                     <td><?= esc($mhs['nama']) ?></td>
-
                     <td><?= esc($mhs['prodi']) ?></td>
+
+                    <td>
+                        <a href="<?= site_url('mahasiswa/edit/' . $mhs['id']) ?>">
+                            Edit
+                        </a>
+
+                        <form
+                            action="<?= site_url('mahasiswa/delete/' . $mhs['id']) ?>"
+                            method="post"
+                            style="display:inline"
+                            onsubmit="return confirm('Yakin ingin menghapus data ini?')"
+                        >
+                            <?= csrf_field() ?>
+
+                            <button type="submit">
+                                Hapus
+                            </button>
+                        </form>
+                    </td>
                 </tr>
 
             <?php endforeach; ?>

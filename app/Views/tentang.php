@@ -1,3 +1,4 @@
+
 <?= $this->extend('layouts/main') ?>
 
 <?= $this->section('content') ?>
@@ -14,5 +15,10 @@
     framework CodeIgniter 4.
 </p>
 
+<h3>Identitas Pengembang</h3>
+
+<p>Nama: Siti Novi Triani</p>
+<p>NIM: 202457201065</p>
+<p>Program Studi: Sistem Informasi</p>
 
 <?= $this->endSection() ?>

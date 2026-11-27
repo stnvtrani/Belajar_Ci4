@@ -12,17 +12,17 @@
         body {
             font-family: Arial, sans-serif;
             margin: 0;
-            background: #f4f6f9;
+            background: #ebeab1;
         }
 
         header {
-            background: #173b65;
+            background: #e19ea0;
             color: white;
             padding: 20px;
         }
 
         nav {
-            background: #24588b;
+            background: #afcbe7;
             padding: 12px;
         }
 
@@ -40,7 +40,7 @@
         }
 
         footer {
-            background: #173b65;
+            background: #afcbe7;
             color: white;
             padding: 15px;
             text-align: center;
@@ -52,14 +52,13 @@
         }
 
         th, td {
-            border: 1px solid #ddd;
+            border: 1px solid #c5ddeb;
             padding: 10px;
             text-align: left;
         }
 
         th {
-            background: #e9eff6;
-        }
+            background: #ebeab1
     </style>
 </head>
 
